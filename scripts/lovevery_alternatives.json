@@ -9,6 +9,11 @@
         "alternatives": []
       },
       {
+        "toyName": "Car to Floor Explore Board",
+        "toyNameCn": "车载地板探索板",
+        "alternatives": []
+      },
+      {
         "toyName": "The Mobile",
         "toyNameCn": "黑白床铃",
         "alternatives": [
@@ -26,6 +31,11 @@
             "lastChecked": "2026-11-02T09:06:23Z"
           }
         ]
+      },
+      {
+        "toyName": "Easy Hang Wooden Mobile Arm",
+        "toyNameCn": "易挂木质床铃臂",
+        "alternatives": []
       },
       {
         "toyName": "Sensory Links",
@@ -180,7 +190,7 @@
             "reasonEn": "This is a good alternative because it is a set of teethers with various shapes to better relieve teething discomfort. It is made of food-grade silicone and is BPA-free, with a high rating and many reviews.",
             "reasonCn": "这是一个很好的替代品，因为它是一套具有各种形状的牙胶，可以更好地缓解出牙不适。它由食品级硅胶制成，不含BPA，评分很高，评论也很多。",
             "availability": "in_stock",
-            "lastChecked": "2026-10-26T07:36:53Z"
+            "lastChecked": "2026-11-16T09:16:08Z"
           }
         ]
       },
@@ -329,6 +339,11 @@
         ]
       },
       {
+        "toyName": "Shake & Roll Wobbler",
+        "toyNameCn": "摇滚不倒翁摇铃",
+        "alternatives": []
+      },
+      {
         "toyName": "Soft Cotton Rainbow Ball",
         "toyNameCn": "柔软棉制彩虹球",
         "alternatives": [
@@ -415,7 +430,7 @@
           {
             "name": "Adena Montessori 4 in 1 Wooden Play Kit",
             "asin": "B09TW84N12",
-            "price": "$34.24",
+            "price": "$39.95",
             "rating": 4.6,
             "reviewCount": 355,
             "imageUrl": "https://m.media-amazon.com/images/I/61A+ZQxaw3L.jpg",
@@ -423,7 +438,7 @@
             "reasonEn": "The lid can be fixed on the permanent box by painting, allowing children to play ball, carrot harvesting game, matchstick color dropping game, coin bank game. 4 in 1.",
             "reasonCn": "盖子可以通过涂色固定在永久盒上，让孩子们可以玩球、胡萝卜收获游戏、火柴棒颜色掉落游戏、硬币存储游戏。四合一。",
             "availability": "in_stock",
-            "lastChecked": "2026-09-17T04:27:56Z"
+            "lastChecked": "2026-11-16T09:17:48Z"
           }
         ]
       },
@@ -503,7 +518,7 @@
             "reasonEn": "Made of 100% natural wood and non-toxic water-based paint, this puzzle is thick and durable with smooth edges.",
             "reasonCn": "这款拼图由100%天然木材和无毒水性漆制成，厚实耐用，边缘光滑。",
             "availability": "in_stock",
-            "lastChecked": "2026-10-19T07:34:32Z"
+            "lastChecked": "2026-11-16T09:18:23Z"
           }
         ]
       },
@@ -570,6 +585,11 @@
     "kitId": "explorer",
     "kitName": "The Explorer",
     "toys": [
+      {
+        "toyName": "Mod Pods",
+        "toyNameCn": "吸附探索荚",
+        "alternatives": []
+      },
       {
         "toyName": "Stainless Steel Tip & Turn",
         "toyNameCn": "不锈钢旋转球",
@@ -703,7 +723,7 @@
           {
             "name": "Hape Pound & Tap Bench with Slide Out Xylophone",
             "asin": "B00712O2D6",
-            "price": "$32.98",
+            "price": "$32.53",
             "rating": 4.7,
             "reviewCount": 18516,
             "imageUrl": "https://m.media-amazon.com/images/I/71HkmCUbupL.jpg",
@@ -711,7 +731,7 @@
             "reasonEn": "A safe, eco-friendly stacking toy made from recycled materials. The ring-stacking design helps develop hand-eye coordination and size discrimination skills.",
             "reasonCn": "安全环保的堆叠玩具，由回收材料制成。环形堆叠设计帮助发展手眼协调和大小辨别能力。",
             "availability": "in_stock",
-            "lastChecked": "2026-09-28T08:32:59Z"
+            "lastChecked": "2026-11-16T09:20:08Z"
           }
         ]
       },
@@ -1107,7 +1127,7 @@
             "reasonEn": "This set includes a cute cat head-shaped cup and various shapes on the bottom of the cups, adding an element of surprise.",
             "reasonCn": "该套装包括一个可爱的猫头形杯子和杯子底部的各种形状，增添了惊喜元素。",
             "availability": "in_stock",
-            "lastChecked": "2026-10-05T08:49:36Z"
+            "lastChecked": "2026-11-16T09:22:49Z"
           }
         ]
       }
@@ -1143,7 +1163,7 @@
           {
             "name": "Green Toys School Bus - BPA Free, Phthalates Free",
             "asin": "B005LB9EUA",
-            "price": "$23.29",
+            "price": "$16.30",
             "rating": 4.8,
             "reviewCount": 2433,
             "imageUrl": "https://m.media-amazon.com/images/I/81YHrx6x6VL.jpg",
@@ -1151,7 +1171,7 @@
             "reasonEn": "A safe, eco-friendly school bus toy made from 100% recycled materials. Perfect for toddlers who love wheeled vehicles, with no small parts and BPA-free.",
             "reasonCn": "安全环保的校车玩具，由100%回收材料制成。非常适合喜欢轮子玩具的幼儿，无小零件，不含BPA。",
             "availability": "in_stock",
-            "lastChecked": "2026-10-26T07:43:32Z"
+            "lastChecked": "2026-11-16T09:23:02Z"
           }
         ]
       },
@@ -1291,12 +1311,12 @@
             "price": "$12.99",
             "rating": 4.5,
             "reviewCount": 441,
-            "imageUrl": "https://m.media-amazon.com/images/I/71MXyTeTIGL.jpg",
+            "imageUrl": "https://m.media-amazon.com/images/I/71H-jbGQxJL.jpg",
             "amazonUrl": "https://www.amazon.com/dp/B09Y3QZ47Y?tag=loveveryfans-20",
             "reasonEn": "A good alternative with realistic animal figures and matching cards, similar to the Lovevery toy.",
             "reasonCn": "一个很好的替代品，有逼真的动物模型和配套卡片，与Lovevery的玩具类似。",
             "availability": "in_stock",
-            "lastChecked": "2026-09-21T07:56:21Z"
+            "lastChecked": "2026-11-16T09:23:57Z"
           }
         ]
       },
@@ -1350,23 +1370,9 @@
         "alternatives": []
       },
       {
-        "toyName": "Drop & Match Dot Catcher",
-        "toyNameCn": "点点接龙",
-        "alternatives": [
-          {
-            "name": "Melissa & Doug Catch & Count Wooden Fishing Game",
-            "asin": "B07QVMVKKC",
-            "price": "$17.99",
-            "rating": 4.6,
-            "reviewCount": 1632,
-            "imageUrl": "https://m.media-amazon.com/images/I/71Rm4erDS5L.jpg",
-            "amazonUrl": "https://www.amazon.com/dp/B07QVMVKKC?tag=loveveryfans-20",
-            "reasonEn": "A magnetic wooden fishing game: catch the colorful fish with the rod and count your catch. Matches the catch-and-match play pattern of the Drop & Match Dot Catcher, while building counting and fine motor skills.",
-            "reasonCn": "磁性木质钓鱼游戏：用钓竿钓起彩色小鱼并数数。玩法契合点点接龙的「钓取配对」概念，还能顺带练习数数和精细动作。",
-            "availability": "in_stock",
-            "lastChecked": "2026-10-05T08:50:55Z"
-          }
-        ]
+        "toyName": "Drop & Match Tile Catcher",
+        "toyNameCn": "配对瓷砖接龙",
+        "alternatives": []
       },
       {
         "toyName": "Felt Flowers in a Row",
@@ -1744,7 +1750,7 @@
             "reasonEn": "The beloved feelings book series (1.5M+ copies) — parent-recommended for the Lovevery emotion book set.",
             "reasonCn": "情绪认知经典绘本，全球销量150万册+，家长推荐，平替 Lovevery 情绪绘本套装。",
             "availability": "in_stock",
-            "lastChecked": "2026-11-02T09:17:39Z"
+            "lastChecked": "2026-11-16T09:26:17Z"
           }
         ]
       },
@@ -1836,7 +1842,7 @@
             "reasonEn": "This wooden alphabet animal puzzle is a great alternative to the Lovevery Letter Sounds Animal Puzzle. It features a similar animal theme and letter recognition, helping children learn the alphabet and animals.",
             "reasonCn": "这款木制字母动物拼图是Lovevery字母发音动物拼图的绝佳替代品。它具有类似的动物主题和字母识别功能，可以帮助孩子们学习字母和动物。",
             "availability": "in_stock",
-            "lastChecked": "2026-09-21T07:59:33Z"
+            "lastChecked": "2026-11-16T09:26:54Z"
           },
           {
             "name": "Galt Toys, Giant Floor Puzzle - Alphabet Animals",
@@ -2094,12 +2100,12 @@
             "price": "$14.99",
             "rating": 4.2,
             "reviewCount": 55133,
-            "imageUrl": "https://m.media-amazon.com/images/I/7156qjPb-dL.jpg",
+            "imageUrl": "https://m.media-amazon.com/images/I/71QYsyYDuQL.jpg",
             "amazonUrl": "https://www.amazon.com/dp/B00LAX52IQ?tag=loveveryfans-20",
             "reasonEn": "This is a highly-rated and affordable pocket microscope with a strong zoom, making it a great alternative for scientific exploration.",
             "reasonCn": "这是一款评价很高且价格实惠的袖珍显微镜，具有强大的变焦功能，是科学探索的绝佳替代品。",
             "availability": "in_stock",
-            "lastChecked": "2026-09-17T04:27:56Z"
+            "lastChecked": "2026-11-16T09:28:36Z"
           }
         ]
       },
@@ -2385,7 +2391,7 @@
             "reasonEn": "A deck of cards with breathing exercises for kids to promote mindfulness and calm.",
             "reasonCn": "一套带有呼吸练习的卡片，可帮助孩子促进正念和平静。",
             "availability": "in_stock",
-            "lastChecked": "2026-09-28T08:43:40Z"
+            "lastChecked": "2026-11-16T09:30:24Z"
           }
         ]
       },
@@ -2490,7 +2496,7 @@
             "reasonEn": "This game helps children practice addition and counting skills by finding combinations of numbers that make 10. It is a great alternative to the Lovevery Subitizing Dominoes as it offers a fun, sea-themed way to develop number sense and quick recall of number facts.",
             "reasonCn": "这款游戏通过寻找数字组合为10的方式，帮助儿童练习加法和计数技能。作为Lovevery快速识数多米诺的绝佳替代品，它以有趣的海洋主题，培养了儿童的数感和对数组的快速记忆。",
             "availability": "in_stock",
-            "lastChecked": "2026-11-09T09:41:45Z"
+            "lastChecked": "2026-11-16T09:31:07Z"
           }
         ]
       },

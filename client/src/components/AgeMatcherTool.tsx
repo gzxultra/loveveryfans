@@ -9,6 +9,7 @@
 
 import { useState, useMemo, useCallback } from "react";
 import { kits, type Kit } from "@/data/kits";
+import { miniKitsForPlayKit } from "@/data/miniKits";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Baby, Calendar, ArrowRight, Sparkles, Gift } from "lucide-react";
 import { Link } from "wouter";
@@ -268,6 +269,25 @@ export default function AgeMatcherTool() {
                     </span>
                   </Link>
                 </div>
+
+                {miniKitsForPlayKit(matchedKit.id).length > 0 && (
+                  <p className="mt-3 pt-3 border-t border-border/60 text-xs leading-relaxed text-muted-foreground">
+                    <Gift className="w-3.5 h-3.5 inline-block mr-1 -mt-0.5 text-[#D4A574]" />
+                    {t("同月龄轻量备选（$50 单买，适合送礼/出行）：", "Lighter same-age alternative ($50 one-time, gift / travel): ")}
+                    {miniKitsForPlayKit(matchedKit.id).slice(0, 3).map((m, i) => (
+                      <span key={m.id}>
+                        {i > 0 && " · "}
+                        <Link href={`/mini-kit/${m.id}/`} className="text-primary hover:underline">
+                          {m.name.replace(" Mini Kit", "")}
+                        </Link>
+                      </span>
+                    ))}
+                    {" · "}
+                    <Link href="/mini-kit/" className="text-primary hover:underline">
+                      {t("全部 Mini Kit", "All Mini Kits")}
+                    </Link>
+                  </p>
+                )}
               </div>
             </div>
           )}

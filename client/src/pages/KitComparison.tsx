@@ -11,6 +11,7 @@ import { kits, type Kit } from "@/data/kits";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Link } from "wouter";
 import Footer from "@/components/Footer";
+import MiniVsPlayTable from "@/components/MiniVsPlayTable";
 import {
   ArrowLeft,
   Plus,
@@ -284,6 +285,19 @@ export default function KitComparison() {
             })}
           </div>
         )}
+      </div>
+
+      {/* Mini Kit vs Play Kit — line-level comparison */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+        <h2 className="font-display text-xl sm:text-2xl text-foreground mb-2">
+          {lang === "cn" ? "Mini Kit 与 Play Kit 对照" : "Mini Kits vs Play Kits"}
+        </h2>
+        <p className="text-sm text-muted-foreground mb-4">
+          {lang === "cn"
+            ? "Mini Kit 是 $50 单买制小套装（21 款），Play Kit 是按月龄的订阅盒（22 盒）。完整 Mini Kit 清单见 /mini-kit/。"
+            : "Mini Kits are $50 one-time mini sets (21 kits); Play Kits are the age-based subscription boxes (22 kits). See /mini-kit/ for the full Mini Kit list."}
+        </p>
+        <MiniVsPlayTable />
       </div>
 
       {/* Footer — shared site footer */}

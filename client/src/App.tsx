@@ -21,6 +21,8 @@ const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const KitComparison = lazy(() => import("./pages/KitComparison"));
+const MiniKitList = lazy(() => import("./pages/MiniKitList"));
+const MiniKitDetail = lazy(() => import("./pages/MiniKitDetail"));
 
 /**
  * Preload a route chunk by triggering its dynamic import.
@@ -99,6 +101,8 @@ function AppRouter({ onReady }: { onReady?: () => void }) {
       <Switch>
         <Route path={"/"} component={Home} />
         <Route path={"/kit/:id"} component={KitDetail} />
+        <Route path={"/mini-kit/"} component={MiniKitList} />
+        <Route path={"/mini-kit/:id"} component={MiniKitDetail} />
         <Route path={"/product/:id"} component={ProductDetail} />
         <Route path={"/compare"} component={KitComparison} />
         <Route path={"/about"} component={AboutUs} />

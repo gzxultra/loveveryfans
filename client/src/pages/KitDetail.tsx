@@ -56,6 +56,7 @@ import { AdjacentKitsSection } from "@/components/AdjacentKitsSection";
 import { SavingsCalculator } from "@/components/SavingsCalculator";
 import { useSwipeNavigation } from "@/hooks/useSwipeNavigation";
 import KitSubscribePrompt from "@/components/KitSubscribePrompt";
+import SameAgeMiniSection from "@/components/SameAgeMiniSection";
 import { REFERRAL_CODE, appendLoveveryReferral, getKitPurchaseUrl, getReferralProgramUrl } from "@/lib/referral";
 
 const ToyCard = memo(function ToyCard({
@@ -926,6 +927,9 @@ export default function KitDetail() {
           <ReferralCard kitId={kit.id} kitColor={kit.color} />
         </div>
       </section>
+
+      {/* Same-age Mini Kits — lighter one-time alternative */}
+      <SameAgeMiniSection playKitId={kit.id} playKitName={kit.name} />
 
       {/* Navigation between kits */}
       <section className="border-t border-border bg-gradient-to-b from-white to-background">

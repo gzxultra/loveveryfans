@@ -303,6 +303,9 @@ const PRODUCT_IDS = [
   'montessori-playshelf', 'buddy-stroller', 'pull-pup',
   'play-tunnel', 'sensory-strands', 'newborn-gift-set', 'montessori-placemat',
   'friendship-book-set', 'emotion-book-set',
+  'play-every-way-table', 'real-life-play-kitchen', 'play-gym-woodland',
+  'sensory-strands-woodland', 'babys-first-book-set', 'feelings-routines-gift-set',
+  'stem-music-gift-set', 'christmastime-recipes-set', 'reading-skill-set', 'math-skill-set',
 ];
 
 const productSeoData = {
@@ -319,6 +322,16 @@ const productSeoData = {
   'montessori-placemat': { title: 'Kid\'s Montessori Placemat & Utensils | Mealtime Independence | Lovevery Fans', desc: 'Explore the Lovevery Montessori Placemat & Utensils — helping toddlers learn independent table setting. Community tips, mealtime ideas, and parent reviews.', subtitle: 'Montessori Placemat & Utensils' },
   'friendship-book-set': { title: 'The Friendship Book Set | Social-Emotional Books | Lovevery Fans', desc: 'Explore the Lovevery Friendship Book Set — 10 board books with real children building social-emotional skills: empathy, turn-taking, apologizing, and boundaries. Ages 36+ months.', subtitle: 'Friendship Book Set' },
   'emotion-book-set': { title: 'The Emotion Book Set | SEL Emotion Books | Lovevery Fans', desc: 'Explore the Lovevery Emotion Book Set — 12 casebound books with real photos teaching children to identify, name, and regulate emotions, from primary feelings to complex ones. Ages 24+ months.', subtitle: 'Emotion Book Set' },
+  'play-every-way-table': { title: 'The Play Every Way Table ($315) | Lovevery Fans', desc: 'The Lovevery Play Every Way Table — a 5-mode activity table (sensory table, magnetic chalkboard, water painting, ball run, flat top) for ages 18+ months. Bundles, add-on prices, and full details.', subtitle: 'Play Every Way Table' },
+  'real-life-play-kitchen': { title: 'The Real Life Play Kitchen ($325) | Lovevery Fans', desc: 'The Lovevery Real Life Play Kitchen — now $325 (was $300), plus the Our Place collaboration colorway at $350 and the $30 pretend play cook set. Ages 18+ months.', subtitle: 'Real Life Play Kitchen' },
+  'play-gym-woodland': { title: 'The Play Gym, Woodland Edition ($150) | Lovevery Fans', desc: 'The Lovevery Play Gym in the new Woodland colorway — the first new Play Gym color since 2017, released December 2026 at $150 for ages 0-12 months.', subtitle: 'Play Gym, Woodland Edition' },
+  'sensory-strands-woodland': { title: 'Sensory Strands, Woodland Edition ($30) | Lovevery Fans', desc: 'Lovevery Sensory Strands in the new Woodland colorway — $30, ages 0-12 months. Same teething and grasping play, new colors.', subtitle: 'Sensory Strands, Woodland Edition' },
+  'babys-first-book-set': { title: "Baby's First Book Set ($40) | Lovevery Fans", desc: "The Lovevery Baby's First Book Set — board books for newborns, $40. Part of the Book Bundles line, released November 2026.", subtitle: "Baby's First Book Set" },
+  'feelings-routines-gift-set': { title: 'Feelings & Routines Gift Set ($114) | Lovevery Fans', desc: 'The Lovevery Feelings & Routines Gift Set — $114, released November 2026. Gift-ready Lovevery set details and official pricing.', subtitle: 'Feelings & Routines Gift Set' },
+  'stem-music-gift-set': { title: 'STEM & Music Gift Set ($214) | Lovevery Fans', desc: 'The Lovevery STEM & Music Gift Set — $214, released November 2026. Gift-ready Lovevery set details and official pricing.', subtitle: 'STEM & Music Gift Set' },
+  'christmastime-recipes-set': { title: 'My Christmastime Recipes Set ($28) | Lovevery Fans', desc: 'The Lovevery My Christmastime Recipes Set — a $28 seasonal holiday release from November 2026.', subtitle: 'My Christmastime Recipes Set' },
+  'reading-skill-set': { title: 'The Reading Skill Set ($160/part, $435 set) | Lovevery Fans', desc: 'The Lovevery Reading Skill Set — 3 parts at $160 each (up from $155), full set $435 for Pre-K to Grade 2. Part-by-part breakdown and pricing.', subtitle: 'Reading Skill Set' },
+  'math-skill-set': { title: 'The Math Skill Set ($160/part, $435 set) | Lovevery Fans', desc: 'The Lovevery Math Skill Set — now 3 parts at $160 each, full set $435 for Pre-K to Grade 3. New Part 3 pre-orders ship March 2027.', subtitle: 'Math Skill Set' },
 };
 
 function generateProductHtml(productId) {
@@ -376,6 +389,151 @@ function generateProductHtml(productId) {
 </html>`;
 }
 
+
+// Mini Kit IDs and SEO data (The Mini Kits line — verified 2026-12-05, lovevery.com)
+const MINI_KIT_IDS = [
+  'floor-to-stroller', 'happy-diaper-changes', 'busy-baby', 'grab-and-go',
+  'zoom-and-sort-carport', 'in-the-car', 'at-the-restaurant', 'on-the-airplane',
+  'busy-toddler', 'how-do-you-feel', 'set-the-scene', 'lets-go',
+  'explore-on-the-floor', 'crawl-to-me', 'little-cause-big-effect', 'walk-and-talk',
+  'recipes-for-me', 'think-it-out', 'ready-for-routines', 'sort-and-match', 'feel-it-all',
+];
+
+const miniKitSeoData = {
+  'floor-to-stroller': { name: 'Floor to Stroller Mini Kit', age: '0+ months' },
+  'happy-diaper-changes': { name: 'Happy Diaper Changes Mini Kit', age: '0+ months' },
+  'busy-baby': { name: 'Busy Baby Mini Kit', age: '3+ months' },
+  'grab-and-go': { name: 'Grab & Go Mini Kit', age: '9+ months' },
+  'zoom-and-sort-carport': { name: 'Zoom & Sort Carport Mini Kit', age: '12+ months' },
+  'in-the-car': { name: 'In The Car Mini Kit', age: '18+ months' },
+  'at-the-restaurant': { name: 'At The Restaurant Mini Kit', age: '18+ months' },
+  'on-the-airplane': { name: 'On the Airplane Mini Kit', age: '18+ months' },
+  'busy-toddler': { name: 'Busy Toddler Mini Kit', age: '18+ months' },
+  'how-do-you-feel': { name: 'How Do You Feel? Mini Kit', age: '18+ months' },
+  'set-the-scene': { name: 'Set the Scene Mini Kit', age: '24+ months' },
+  'lets-go': { name: "Let's Go! Mini Kit", age: 'Ages 3+' },
+  'explore-on-the-floor': { name: 'Explore on the Floor Mini Kit', age: '0+ months' },
+  'crawl-to-me': { name: 'Crawl to Me Mini Kit', age: '6+ months' },
+  'little-cause-big-effect': { name: 'Little Cause, Big Effect Mini Kit', age: '9+ months' },
+  'walk-and-talk': { name: 'Walk & Talk Mini Kit', age: '12+ months' },
+  'recipes-for-me': { name: 'Recipes for Me Mini Kit', age: '18+ months' },
+  'think-it-out': { name: 'Think It Out Mini Kit', age: '18+ months' },
+  'ready-for-routines': { name: 'Ready for Routines Mini Kit', age: '18+ months' },
+  'sort-and-match': { name: 'Sort & Match Mini Kit', age: '18+ months' },
+  'feel-it-all': { name: 'Feel It All Mini Kit', age: '24+ months' },
+};
+
+function miniKitSeo(id) {
+  const d = miniKitSeoData[id];
+  return {
+    title: `${d.name} ($50) | Lovevery Mini Kit Contents & Guide | Lovevery Fans`,
+    desc: `The Lovevery ${d.name} for ${d.age} — a $50 one-time Mini Kit (no subscription). Full official contents list, same-age Play Kit comparison, and crossover notes to avoid duplicate buys.`,
+  };
+}
+
+function generateMiniKitHtml(id) {
+  const seo = miniKitSeo(id);
+  const d = miniKitSeoData[id];
+  const pageUrl = `${SITE_URL}/mini-kit/${id}/`;
+  return `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+    <title>${seo.title}</title>
+    <meta name="description" content="${seo.desc}" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="${pageUrl}" />
+    <link rel="alternate" hreflang="x-default" href="${pageUrl}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${pageUrl}" />
+    <meta property="og:title" content="${seo.title}" />
+    <meta property="og:description" content="${seo.desc}" />
+    <meta property="og:image" content="https://loveveryfans.com/hero.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Lovevery Fans" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${seo.title}" />
+    <meta name="twitter:description" content="${seo.desc}" />
+    <meta name="twitter:image" content="https://loveveryfans.com/hero.jpg" />
+    <meta name="theme-color" content="#FAF7F2" />
+    ${assetTags}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "${SITE_URL}/"},
+        {"@type": "ListItem", "position": 2, "name": "The Mini Kits", "item": "${SITE_URL}/mini-kit/"},
+        {"@type": "ListItem", "position": 3, "name": "${d.name}", "item": "${pageUrl}"}
+      ]
+    }
+    </script>
+    ${scriptTagsStr}
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="max-width:800px;margin:0 auto;padding:40px 20px;font-family:system-ui,sans-serif;">
+        <h1>${d.name} (${d.age}) — $50</h1>
+        <p>${seo.desc}</p>
+        <p><a href="/mini-kit/">← All Mini Kits</a></p>
+        <p><a href="/">← Back to Lovevery Fans Homepage</a></p>
+      </div>
+    </noscript>
+  </body>
+</html>`;
+}
+
+function generateMiniKitIndexHtml() {
+  const pageUrl = `${SITE_URL}/mini-kit/`;
+  const title = 'The Mini Kits — All 21 Lovevery Mini Kits ($50 Each) | Lovevery Fans';
+  const desc = 'All 21 Lovevery Mini Kits at $50 each — one-time purchase, no subscription. Official contents lists, Mini Kit vs Play Kit comparison, and same-age recommendations.';
+  return `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+    <title>${title}</title>
+    <meta name="description" content="${desc}" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="${pageUrl}" />
+    <link rel="alternate" hreflang="x-default" href="${pageUrl}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${pageUrl}" />
+    <meta property="og:title" content="${title}" />
+    <meta property="og:description" content="${desc}" />
+    <meta property="og:image" content="https://loveveryfans.com/hero.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Lovevery Fans" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${title}" />
+    <meta name="twitter:description" content="${desc}" />
+    <meta name="twitter:image" content="https://loveveryfans.com/hero.jpg" />
+    <meta name="theme-color" content="#FAF7F2" />
+    ${assetTags}
+    ${scriptTagsStr}
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="max-width:800px;margin:0 auto;padding:40px 20px;font-family:system-ui,sans-serif;">
+        <h1>The Mini Kits — 21 Lovevery Mini Kits at $50 Each</h1>
+        <p>${desc}</p>
+        <ul>
+${MINI_KIT_IDS.map(id => `          <li><a href="/mini-kit/${id}/">${miniKitSeoData[id].name} (${miniKitSeoData[id].age})</a></li>`).join('\n')}
+        </ul>
+        <p><a href="/">← Back to Lovevery Fans Homepage</a></p>
+      </div>
+    </noscript>
+  </body>
+</html>`;
+}
+
 // Generate kit pages
 let count = 0;
 for (const kitId of KIT_IDS) {
@@ -417,6 +575,20 @@ for (const productId of PRODUCT_IDS) {
   fs.writeFileSync(path.join(dir, 'index.html'), generateProductHtml(productId));
   count++;
   console.log(`  ✓ /product/${productId}/index.html`);
+}
+
+// Generate Mini Kit index + detail pages
+const miniIndexDir = path.join(DIST_DIR, 'mini-kit');
+fs.mkdirSync(miniIndexDir, { recursive: true });
+fs.writeFileSync(path.join(miniIndexDir, 'index.html'), generateMiniKitIndexHtml());
+count++;
+console.log(`  ✓ /mini-kit/index.html`);
+for (const miniId of MINI_KIT_IDS) {
+  const dir = path.join(DIST_DIR, 'mini-kit', miniId);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), generateMiniKitHtml(miniId));
+  count++;
+  console.log(`  ✓ /mini-kit/${miniId}/index.html`);
 }
 
 // Generate blog index page

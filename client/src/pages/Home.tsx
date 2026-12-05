@@ -6,6 +6,7 @@
 
 import { stages } from "@/data/kits";
 import { standaloneProducts, productCategories, getProductSlug } from "@/data/standaloneProducts";
+import { getMiniKitById } from "@/data/miniKits";
 import { getAccessibleTextColor } from "@/lib/imageUtils";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useI18n } from "@/hooks/useI18n";
@@ -149,6 +150,11 @@ export default function Home() {
               >
                 {i18n.nav.products[lang]}
               </button>
+              <Link href="/mini-kit/">
+                <span className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+                  {i18n.nav.miniKits[lang]}
+                </span>
+              </Link>
               <Link href="/about/">
                 <span className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
                   {i18n.nav.aboutUs[lang]}
@@ -396,6 +402,15 @@ export default function Home() {
                   <span className="text-xs text-muted-foreground">{t(`${standaloneProducts.length} 款产品`, `${standaloneProducts.length} Products`)}</span>
                 </span>
               </button>
+              <Link href="/mini-kit/">
+                <span
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block w-full text-left px-3 py-3 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-border/40 transition-colors min-h-[48px] flex items-center justify-between"
+                >
+                  {i18n.nav.miniKits[lang]}
+                  <span className="text-xs text-muted-foreground">{t("21 款 · $50 单买", "21 kits · $50 one-time")}</span>
+                </span>
+              </Link>
               <Link href="/about/">
                 <span
                   onClick={() => setMobileMenuOpen(false)}
@@ -458,6 +473,59 @@ export default function Home() {
       {stages.map((stage) => (
         <StageSection key={stage.id} stage={stage} onPrefetchKitDetail={prefetchKitDetail} />
       ))}
+
+      {/* Mini Kits Band — one-time $50 sets, below the Play Kits */}
+      <section className="py-10 sm:py-14 bg-gradient-to-br from-background via-secondary/60 to-background border-y border-border/60">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end gap-3 sm:gap-8 mb-6 sm:mb-8">
+            <div className="shrink-0">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-3 border bg-primary/10 text-primary border-primary/25">
+                <Sparkles className="w-3.5 h-3.5" />
+                {t("21 款 · 每款 $50 · 非订阅", "21 kits · $50 each · No subscription")}
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-foreground tracking-tight">
+                The Mini Kits
+              </h2>
+              <p className="text-sm text-muted-foreground mt-2 max-w-xl">
+                {t(
+                  "单买制的小套装，官方定位是送礼和先试水；第二批主打出行场景（飞机、车里、餐厅、推车）。件数比 Play Kit 少，不含 App 等订阅权益。",
+                  "Smaller one-time sets made for gifting and giving Lovevery a try; the newest batch is built for on-the-go scenes (airplane, car, restaurant, stroller). Fewer playthings than a Play Kit, and no subscriber perks like the App.",
+                )}
+              </p>
+            </div>
+            <div className="hidden sm:block flex-1 h-px bg-gradient-to-r from-border via-border/50 to-transparent" />
+            <Link href="/mini-kit/">
+              <span className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:gap-2.5 transition-all min-h-[44px]">
+                {t("查看全部 21 款", "See all 21 Mini Kits")}
+                <ArrowRight className="w-4 h-4" />
+              </span>
+            </Link>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {["on-the-airplane", "floor-to-stroller", "lets-go"].map((mid) => {
+              const m = getMiniKitById(mid);
+              if (!m) return null;
+              return (
+                <Link key={m.id} href={`/mini-kit/${m.id}/`}>
+                  <div className="group h-full rounded-2xl bg-card border border-border overflow-hidden hover:shadow-xl hover:shadow-foreground/8 transition-all duration-300 hover:-translate-y-1 cursor-pointer active:scale-[0.99]">
+                    <div className="h-1.5" style={{ background: `linear-gradient(90deg, ${m.color}, ${m.color}88)` }} />
+                    <div className="p-5">
+                      <span className="inline-block px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-medium mb-2" style={{ backgroundColor: m.color + "15", color: m.color }}>
+                        {lang === "cn" ? m.ageRange : m.ageRangeEn}
+                      </span>
+                      <h3 className="font-display text-base sm:text-lg text-foreground leading-snug">{m.name}</h3>
+                      <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
+                        {lang === "cn" ? (m.taglineCn ?? m.tagline ?? m.nameCn) : (m.tagline ?? m.taglineCn ?? "")}
+                      </p>
+                      <p className="mt-3 text-sm"><span className="font-semibold text-foreground">$50</span> <span className="text-xs text-muted-foreground">{t("单买", "one-time")}</span></p>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       {/* Standalone Products Section */}
       <section id="standalone-products" className="py-10 sm:py-16 md:py-24 scroll-mt-16 sm:scroll-mt-20 bg-gradient-to-br from-secondary via-background to-secondary">

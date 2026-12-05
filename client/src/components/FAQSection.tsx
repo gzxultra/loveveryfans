@@ -39,8 +39,8 @@ const FAQ_DATA: FAQItem[] = [
       en: "How do I choose the right Play Kit for my baby's age?",
     },
     answer: {
-      cn: "Lovevery 按月龄段划分了 22 个 Kit：婴儿阶段（0-12 个月）有 6 个 Kit，幼儿阶段（13-24 个月）有 6 个 Kit，大幼儿阶段（25-36 个月）有 2 个 Kit，学前阶段（37-60 个月）有 8 个 Kit。你可以使用我们首页的月龄选择器快速找到对应的 Kit，或者按发展阶段浏览。每个 Kit 页面都有详细的发展目标说明，帮你判断是否适合你的宝宝。",
-      en: "Lovevery divides their 22 kits by age: Baby stage (0-12 months) has 6 kits, Toddler stage (13-24 months) has 6 kits, Big Toddler stage (25-36 months) has 2 kits, and Preschool stage (37-60 months) has 8 kits. You can use our age picker on the homepage to quickly find the right kit, or browse by developmental stage. Each kit page includes detailed developmental goals to help you decide if it's right for your child.",
+      cn: "Lovevery 按月龄段划分了 22 个 Kit：婴儿阶段（0-12 个月）有 6 个 Kit，幼儿阶段（13-24 个月）有 4 个 Kit，大幼儿阶段（25-36 个月）有 4 个 Kit，学前阶段（37-60 个月）有 8 个 Kit。你可以使用我们首页的月龄选择器快速找到对应的 Kit，或者按发展阶段浏览。每个 Kit 页面都有详细的发展目标说明，帮你判断是否适合你的宝宝。",
+      en: "Lovevery divides their 22 kits by age: Baby stage (0-12 months) has 6 kits, Toddler stage (13-24 months) has 4 kits, Big Toddler stage (25-36 months) has 4 kits, and Preschool stage (37-60 months) has 8 kits. You can use our age picker on the homepage to quickly find the right kit, or browse by developmental stage. Each kit page includes detailed developmental goals to help you decide if it's right for your child.",
     },
   },
   {

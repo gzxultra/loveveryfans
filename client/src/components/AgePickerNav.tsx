@@ -6,6 +6,7 @@
 import { useState, useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { kits } from "@/data/kits";
+import { miniKitsForPlayKit } from "@/data/miniKits";
 import { Link } from "wouter";
 import { Baby, ChevronRight } from "lucide-react";
 
@@ -116,6 +117,23 @@ export default function AgePickerNav({ onClose }: AgePickerNavProps) {
               <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:translate-x-0.5 transition-transform shrink-0" />
             </div>
           </Link>
+          {miniKitsForPlayKit(selectedKit.id).length > 0 && (
+            <p className="mt-2 px-1 text-[11px] leading-relaxed text-muted-foreground">
+              {t("同月龄也有 $50 单买的 Mini Kit（适合送礼/出行）：", "Same-age $50 one-time Mini Kits (gift / travel): ")}
+              {miniKitsForPlayKit(selectedKit.id).slice(0, 3).map((m, i) => (
+                <span key={m.id}>
+                  {i > 0 && " · "}
+                  <Link href={`/mini-kit/${m.id}/`} onClick={onClose} className="text-primary hover:underline">
+                    {m.name.replace(" Mini Kit", "")}
+                  </Link>
+                </span>
+              ))}
+              {" · "}
+              <Link href="/mini-kit/" onClick={onClose} className="text-primary hover:underline">
+                {t("全部 Mini Kit", "All Mini Kits")}
+              </Link>
+            </p>
+          )}
         </div>
       )}
     </div>

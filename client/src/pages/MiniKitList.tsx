@@ -11,6 +11,8 @@ import LanguageToggle from "@/components/LanguageToggle";
 import Footer from "@/components/Footer";
 import MiniVsPlayTable from "@/components/MiniVsPlayTable";
 import { miniKits } from "@/data/miniKits";
+import { getKitHeroImage } from "@/data/toyImages";
+import { getKitHeroOptimizedUrl } from "@/lib/imageUtils";
 
 const sorted = [...miniKits].sort(
   (a, b) => a.ageStartMonths - b.ageStartMonths || b.batch - a.batch || a.name.localeCompare(b.name),
@@ -104,6 +106,17 @@ export default function MiniKitList() {
             <Link key={m.id} href={`/mini-kit/${m.id}/`}>
               <div className="group h-full rounded-2xl bg-card border border-border overflow-hidden hover:shadow-xl hover:shadow-foreground/8 transition-all duration-300 hover:-translate-y-1 cursor-pointer active:scale-[0.99]">
                 <div className="h-1.5" style={{ background: `linear-gradient(90deg, ${m.color}, ${m.color}88)` }} />
+                {getKitHeroImage(m.id) && (
+                  <div className="aspect-[16/10] overflow-hidden bg-white border-b border-border/60">
+                    <img
+                      src={getKitHeroOptimizedUrl(getKitHeroImage(m.id)!)}
+                      alt={`${m.name} - Lovevery Mini Kit`}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                )}
                 <div className="p-5">
                   <div className="flex items-center gap-2 flex-wrap mb-2">
                     <span

@@ -7,7 +7,8 @@
 import { stages } from "@/data/kits";
 import { standaloneProducts, productCategories, getProductSlug } from "@/data/standaloneProducts";
 import { getMiniKitById } from "@/data/miniKits";
-import { getAccessibleTextColor } from "@/lib/imageUtils";
+import { getAccessibleTextColor, getKitHeroOptimizedUrl } from "@/lib/imageUtils";
+import { getKitHeroImage } from "@/data/toyImages";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useI18n } from "@/hooks/useI18n";
 import LanguageToggle from "@/components/LanguageToggle";
@@ -509,6 +510,17 @@ export default function Home() {
                 <Link key={m.id} href={`/mini-kit/${m.id}/`}>
                   <div className="group h-full rounded-2xl bg-card border border-border overflow-hidden hover:shadow-xl hover:shadow-foreground/8 transition-all duration-300 hover:-translate-y-1 cursor-pointer active:scale-[0.99]">
                     <div className="h-1.5" style={{ background: `linear-gradient(90deg, ${m.color}, ${m.color}88)` }} />
+                    {getKitHeroImage(m.id) && (
+                      <div className="aspect-[16/10] overflow-hidden bg-white border-b border-border/60">
+                        <img
+                          src={getKitHeroOptimizedUrl(getKitHeroImage(m.id)!)}
+                          alt={`${m.name} - Lovevery Mini Kit`}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                    )}
                     <div className="p-5">
                       <span className="inline-block px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-medium mb-2" style={{ backgroundColor: m.color + "15", color: m.color }}>
                         {lang === "cn" ? m.ageRange : m.ageRangeEn}

@@ -16,6 +16,9 @@ import {
   AlertCircle,
   Info,
   Gift,
+  Lightbulb,
+  Target,
+  MessagesSquare,
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import LanguageToggle from "@/components/LanguageToggle";
@@ -23,6 +26,8 @@ import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import { getMiniKitById, miniKits, playKitIdsForMiniKit } from "@/data/miniKits";
 import { getKitById } from "@/data/kits";
+import { getKitHeroImage, getToyImage } from "@/data/toyImages";
+import { getToyThumbnailUrl, getKitHeroOptimizedUrl } from "@/lib/imageUtils";
 
 const sorted = [...miniKits].sort(
   (a, b) => a.ageStartMonths - b.ageStartMonths || b.batch - a.batch || a.name.localeCompare(b.name),
@@ -70,6 +75,7 @@ export default function MiniKitDetail() {
     .map((kitId) => getKitById(kitId))
     .filter((k): k is NonNullable<typeof k> => Boolean(k));
   const crossovers = mini.items.filter((item) => item.crossoverFrom);
+  const heroImage = getKitHeroImage(mini.id);
 
   return (
     <div className="min-h-screen bg-background">
@@ -139,6 +145,17 @@ export default function MiniKitDetail() {
             {t("在 Lovevery 官网查看", "View on Lovevery")}
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
+          {heroImage && (
+            <div className="mt-6 sm:mt-8 rounded-2xl overflow-hidden border border-border bg-white max-w-2xl">
+              <img
+                src={getKitHeroOptimizedUrl(heroImage)}
+                alt={`${mini.name} - Lovevery Mini Kit full contents`}
+                className="w-full h-auto object-contain"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          )}
         </div>
       </section>
 
@@ -157,39 +174,115 @@ export default function MiniKitDetail() {
             {t("逐件清单来自 lovevery.com 官网（核实于 2026-12-05）", "Item-by-item list from lovevery.com (verified 2026-12-05)")}
           </p>
 
-          <div className="space-y-3">
-            {mini.items.map((item, i) => (
-              <div key={item.englishName + i} className="bg-card rounded-xl border border-border p-4 sm:p-5">
-                <div className="flex items-start gap-3">
-                  <span
-                    className="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold text-white shrink-0 mt-0.5"
-                    style={{ backgroundColor: mini.color }}
-                  >
-                    {i + 1}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-display text-base sm:text-lg text-foreground leading-snug">
-                      {lang === "cn" ? convert(item.name) : item.englishName}
-                    </p>
-                    {lang === "cn" && <p className="text-xs text-muted-foreground mt-0.5">{item.englishName}</p>}
-                    {(item.note || item.noteEn) && (
-                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-1.5">
-                        {lang === "cn" ? (item.note ?? item.noteEn) : (item.noteEn ?? item.note)}
-                      </p>
-                    )}
-                    {item.crossoverFrom && (
-                      <p className="mt-2 inline-flex items-start gap-1.5 text-xs text-[#8B6914] bg-[#FFF5EE] border border-[#E8A87C]/30 rounded-lg px-2.5 py-1.5 leading-relaxed">
-                        <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-px" />
-                        {t(
-                          `与 ${item.crossoverFrom} 内容重叠（官方 Help Center 明示）——已订阅该 Play Kit 的话，注意避开重复购买。`,
-                          `Overlaps with ${item.crossoverFrom} (per the official Help Center) — if you already get that Play Kit, watch out for duplicates.`,
+          <div className="space-y-3 sm:space-y-4">
+            {mini.items.map((item, i) => {
+              const itemImage = getToyImage(mini.id, item.englishName);
+              const howToUse = lang === "en" && item.howToUseEn ? item.howToUseEn : item.howToUse ? convert(item.howToUse) : undefined;
+              const devGoal = lang === "en" && item.developmentGoalEn ? item.developmentGoalEn : item.developmentGoal ? convert(item.developmentGoal) : undefined;
+              const parentRev = lang === "en" && item.parentReviewEn ? item.parentReviewEn : item.parentReview ? convert(item.parentReview) : undefined;
+              const category = lang === "en" && item.categoryEn ? item.categoryEn : item.category ? convert(item.category) : undefined;
+              return (
+                <div key={item.englishName + i} className="bg-card rounded-xl sm:rounded-2xl border border-border overflow-hidden">
+                  <div className="p-4 sm:p-5">
+                    <div className="flex flex-col sm:flex-row items-start gap-3 sm:gap-5">
+                      {itemImage ? (
+                        <div className="w-full sm:w-24 md:w-28 aspect-square rounded-lg sm:rounded-xl overflow-hidden shrink-0 bg-background border border-accent flex items-center justify-center p-2 max-w-[200px] mx-auto sm:mx-0">
+                          <img
+                            src={getToyThumbnailUrl(itemImage)}
+                            alt={`${item.englishName} - Lovevery ${mini.name}`}
+                            className="w-full h-full object-contain"
+                            loading="lazy"
+                            width={224}
+                            height={224}
+                            decoding="async"
+                          />
+                        </div>
+                      ) : (
+                        <div
+                          className="w-12 h-12 sm:w-16 sm:h-16 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 text-lg sm:text-xl font-display text-white mx-auto sm:mx-0"
+                          style={{ backgroundColor: mini.color }}
+                        >
+                          {i + 1}
+                        </div>
+                      )}
+                      <div className="flex-1 min-w-0 w-full">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span
+                            className="inline-flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full text-[10px] sm:text-xs font-bold text-white shrink-0"
+                            style={{ backgroundColor: mini.color }}
+                          >
+                            {i + 1}
+                          </span>
+                          <p className="font-display text-base sm:text-lg text-foreground leading-snug">
+                            {lang === "cn" ? convert(item.name) : item.englishName}
+                          </p>
+                          {category && (
+                            <span
+                              className="inline-block px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-medium"
+                              style={{ backgroundColor: mini.color + "15", color: mini.color }}
+                            >
+                              {category}
+                            </span>
+                          )}
+                        </div>
+                        {lang === "cn" && <p className="text-xs text-muted-foreground mt-0.5">{item.englishName}</p>}
+                        {(item.note || item.noteEn) && (
+                          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-1.5">
+                            {lang === "cn" ? (item.note ?? item.noteEn) : (item.noteEn ?? item.note)}
+                          </p>
                         )}
-                      </p>
-                    )}
+                        {item.crossoverFrom && (
+                          <p className="mt-2 inline-flex items-start gap-1.5 text-xs text-[#8B6914] bg-[#FFF5EE] border border-[#E8A87C]/30 rounded-lg px-2.5 py-1.5 leading-relaxed">
+                            <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-px" />
+                            {t(
+                              `与 ${item.crossoverFrom} 内容重叠（官方 Help Center 明示）——已订阅该 Play Kit 的话，注意避开重复购买。`,
+                              `Overlaps with ${item.crossoverFrom} (per the official Help Center) — if you already get that Play Kit, watch out for duplicates.`,
+                            )}
+                          </p>
+                        )}
+                      </div>
+                    </div>
                   </div>
+                  {(howToUse || devGoal || parentRev) && (
+                    <div className="px-4 sm:px-5 pb-4 sm:pb-5 space-y-2.5 sm:space-y-3">
+                      {howToUse && (
+                        <div className="flex items-start gap-2.5 sm:gap-3 p-3 sm:p-4 rounded-lg sm:rounded-xl bg-background">
+                          <Lightbulb className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5 text-[#D4A574]" />
+                          <div>
+                            <p className="text-[10px] sm:text-xs font-semibold text-[#D4A574] uppercase tracking-wider mb-1 sm:mb-1.5">
+                              {t("玩法", "How to Play")}
+                            </p>
+                            <p className="text-xs sm:text-sm text-secondary-foreground leading-relaxed">{howToUse}</p>
+                          </div>
+                        </div>
+                      )}
+                      {devGoal && (
+                        <div className="flex items-start gap-2.5 sm:gap-3 p-3 sm:p-4 rounded-lg sm:rounded-xl bg-background">
+                          <Target className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5 text-primary" />
+                          <div>
+                            <p className="text-[10px] sm:text-xs font-semibold text-primary uppercase tracking-wider mb-1 sm:mb-1.5">
+                              {t("发育目标", "Developmental Goal")}
+                            </p>
+                            <p className="text-xs sm:text-sm text-secondary-foreground leading-relaxed">{devGoal}</p>
+                          </div>
+                        </div>
+                      )}
+                      {parentRev && (
+                        <div className="flex items-start gap-2.5 sm:gap-3 p-3 sm:p-4 rounded-lg sm:rounded-xl bg-background">
+                          <MessagesSquare className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5 text-[#7FB685]" />
+                          <div>
+                            <p className="text-[10px] sm:text-xs font-semibold text-[#7FB685] uppercase tracking-wider mb-1 sm:mb-1.5">
+                              {t("家长口碑", "What Parents Say")}
+                            </p>
+                            <p className="text-xs sm:text-sm text-secondary-foreground leading-relaxed">{parentRev}</p>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {mini.playGuideNotListed && (

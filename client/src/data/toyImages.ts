@@ -1017,13 +1017,14 @@ export const kitToyImages: Record<string, Record<string, string>> = {
     "Christmastime Shape Cutters": "https://images.ctfassets.net/0sea1vycfyqy/2wYGueyK8wjsZXrL67CHLG/e220056fdfdcde64ff74fbb32a31e316/Holiday_Recipe_Set_Cookie_Cutters__1_.png",
   },
   "readingSkillSet": {
-    "Part 1: Sounds to Reading": "https://gkrlo113tgsrjenw.public.blob.vercel-storage.com/Lovevery/images/2025/reading-kit/part-1-kit.webp",
-    "Part 2: Words to Books": "https://d1pm06yvbkxf21.cloudfront.net/lovevery/images/readingkit-2025/part-2/kit-layflat.webp",
-    "Part 3: Advanced Rules to Chapter Books": "https://d1pm06yvbkxf21.cloudfront.net/lovevery/images/readingkit-2025/part-3/kit-layflat.webp",
+    "Part 1: Sounds to Reading": "https://images.ctfassets.net/0sea1vycfyqy/5KyJDWsuLLzmUJPGO067Vc/8a2340da00b9fc17d2703a0907a0bf31/RSS_Collection_Groupings_13231_v2.png",
+    "Part 2: Words to Books": "https://images.ctfassets.net/0sea1vycfyqy/5RPPAiywf8vOJYc9J6BP58/47fe0da18addbbf4c1fb218e762dc64a/1._RSS_Collection_Groupings_13220.png",
+    "Part 3: Advanced Rules to Chapter Books": "https://images.ctfassets.net/0sea1vycfyqy/5PRxCISGF6gYvnyRD9j5K8/907c46851c3664edd2675f0c521528e0/RSS_Collection_Groupings_13241-v2.png",
   },
   "mathSkillSet": {
     "Part 1: Hands-On Math": "https://images.ctfassets.net/0sea1vycfyqy/Z8YMYuz5mpMqjhdYCzYgM/0ebfb2b7cee6ca595418c37598a07936/Shop_By_Part_MSS_PT1.jpg",
     "Part 2: Real World Math": "https://images.ctfassets.net/0sea1vycfyqy/3kAqV6ZHjMgdTqiviWcmVd/fa5bd7793f6ce21b1049aec5cc99abef/Shop_By_Part_MSS_PT2.jpg",
+    "Part 3: Problem-Solving with Math": "https://images.ctfassets.net/0sea1vycfyqy/5iCFInz0pUVqkwwHQSAIxQ/40b0ebcc1578afecaf5f5ef102583f2c/US_Hero_Slide_1.jpg",
   },
 };
 

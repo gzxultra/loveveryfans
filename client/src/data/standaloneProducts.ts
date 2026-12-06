@@ -1039,7 +1039,7 @@ export const standaloneProducts: StandaloneProduct[] = [
     lightColor: "#EDE4D8",
     rating: 0,
     reviewCount: 0,
-    imageUrl: "",
+    imageUrl: "https://images.ctfassets.net/0sea1vycfyqy/4drwbeRziijSHmRl79UVz6/449e74344c1d95602e86c5df118a2d26/PEWT_Slide_1_Hero_ISO__1_.png",
     addedAt: "2026-09-25",
     toys: [
       { name: "感官桌模式", englishName: "Sensory Table Mode", category: "家具/感官", categoryEn: "Furniture/Sensory", howToUse: "桌面切换为感官桌模式，搭配感官与收纳盒（配件，$34）盛放感官材料玩。", howToUseEn: "Switch the top to sensory-table mode; pair with the Sensory & Storage Bins (add-on, $34) to hold sensory materials.", developmentGoal: "感官探索与精细运动。", developmentGoalEn: "Sensory exploration and fine motor play.", parentReview: "官网分类页核实：本桌共 5 种玩法模式，18 个月+。", parentReviewEn: "Verified on the official category page: 5 play modes, ages 18+ months." },
@@ -1291,7 +1291,7 @@ export const standaloneProducts: StandaloneProduct[] = [
     lightColor: "#F5E8D5",
     rating: 0,
     reviewCount: 0,
-    imageUrl: "",
+    imageUrl: "https://images.ctfassets.net/0sea1vycfyqy/1s0VGUvaitZtKNehhBfdLp/4516c85bb5ac830609306d9fb20fcc9c/STEM_and_Music_Gift_Set_square.png",
     addedAt: "2026-11-20",
     toys: [
       { name: "积木套装", englishName: "The Block Set", category: "STEM/建构", categoryEn: "STEM & building", howToUse: "70 块实木积木，从简单的堆叠到复杂的建筑，陪伴孩子从 1 岁玩到 5 岁以上。包含积木块、木板、形状块、穿线积木和木制人偶，配有收纳盒和活动指南。", howToUseEn: "70 solid wood blocks, from simple stacking to complex building, for ages 1 to 5+. Includes building blocks, planks, shape blocks, threading blocks and wooden figures, with a storage box and activity guide.", developmentGoal: "空间推理、早期工程思维和精细动作：堆叠平衡、形状认知和解决问题的能力都在搭建里练出来。", developmentGoalEn: "Spatial reasoning, early engineering thinking and fine motor skills: balance, shape recognition and problem-solving all grow through building.", parentReview: "", parentReviewEn: "" },
@@ -1336,7 +1336,7 @@ export const standaloneProducts: StandaloneProduct[] = [
     lightColor: "#DFE9EF",
     rating: 0,
     reviewCount: 0,
-    imageUrl: "",
+    imageUrl: "https://images.ctfassets.net/0sea1vycfyqy/4eVO6xSfEtQJAo9Sp9Yqe/9d44cdeeae984cde1d75734eaa8a9d14/RSS_Collection_Groupings_13264_v2_gray.png",
     toys: [
       { name: "第 1 部分：从声音到阅读", englishName: "Part 1: Sounds to Reading", category: "技能套装", categoryEn: "Skill Set", howToUse: "整套的第 1 部分，适合 Pre-K 至幼儿园阶段。单买 $160；整套（3 个部分）$435。", howToUseEn: "Part 1 of the set, for Pre-K to Kindergarten. $160 on its own; the full 3-part set is $435.", developmentGoal: "从语音意识走向阅读起步（官网部分名：Sounds to Reading）。", developmentGoalEn: "From sound awareness to beginning reading (official part title: Sounds to Reading).", parentReview: "真实评测（PureWow 长期实测 + Confidently Mom）：家长最认可的是说明清晰、按孩子当前水平分级，让教孩子阅读这件事不再有压力，游戏和书都做得有趣、孩子愿意反复玩；槽点是贵——整套价格不低，且官方口径的目标年龄甜区约 3-8 岁，买前要先判断孩子处在哪个 Part。Lovevery 自家 6 周研究（51 个家庭）称 98% 孩子阅读测验分数提升、98% 家长称孩子更自信（厂商研究，仅供参考）。", parentReviewEn: "Real reviews (PureWow's long-term test; Confidently Mom): parents praise the clear instructions and level-based progression that takes the pressure off teaching reading, with games and books engaging enough for repeat play. The downside is price, and the sweet spot is roughly ages 3-8, so parents should judge which Part their child is ready for before buying. Lovevery's own 6-week study (51 families) reported 98% of children improving reading test scores and 98% of parents seeing more confidence — a vendor-run study, cited for reference only." },
       { name: "第 2 部分：从单词到书本", englishName: "Part 2: Words to Books", category: "技能套装", categoryEn: "Skill Set", howToUse: "整套的第 2 部分，适合幼儿园至 1 年级。单买 $160；整套 $435。", howToUseEn: "Part 2 of the set, for Kindergarten to Grade 1. $160 on its own; the full set is $435.", developmentGoal: "从认词走向读整本书（官网部分名：Words to Books）。", developmentGoalEn: "From words to reading whole books (official part title: Words to Books).", parentReview: "官网核实：每部分现价 $160（原 $155）。", parentReviewEn: "Verified on lovevery.com: each part is now $160 (was $155)." },
@@ -1358,7 +1358,7 @@ export const standaloneProducts: StandaloneProduct[] = [
     lightColor: "#DEEAF2",
     rating: 0,
     reviewCount: 0,
-    imageUrl: "",
+    imageUrl: "https://images.ctfassets.net/0sea1vycfyqy/2M73uQFPzC0JtE8RpvmJvj/7322ee4948479fbbaf7b3e88eb430f5f/NEW_MSS_Bundle_Image.jpg",
     toys: [
       { name: "第 1 部分：动手学数学", englishName: "Part 1: Hands-On Math", category: "技能套装", categoryEn: "Skill Set", howToUse: "整套的第 1 部分，适合 Pre-K 至幼儿园阶段。单买 $160；整套（3 个部分）$435。", howToUseEn: "Part 1 of the set, for Pre-K to Kindergarten. $160 on its own; the full 3-part set is $435.", developmentGoal: "通过动手操作建立数学概念（官网部分名：Hands-On Math）。", developmentGoalEn: "Hands-on math foundations (official part title: Hands-On Math).", parentReview: "真实评测（Confidently Mom 实测 Part 1 两个月；Parenthood360 澳版实测）：游戏有趣不重复，4 岁和 7 岁的孩子都能玩，动手数、搭、分、量比刷题更像玩；评测者按平替逐件比价后认为自配也要接近甚至超过官网价。家长观察到的最大变化是孩子对数学的自信和主动发现生活中数学的频率。Lovevery 自家 6 周试点（28 个孩子，仅 Part 1）称 93% 孩子数学分数提升、100% 家长称孩子更积极（厂商研究，仅供参考）。", parentReviewEn: "Real reviews (Confidently Mom's two-month Part 1 test; Parenthood360 Australia): the games are engaging without feeling repetitive, work for both a 4- and a 7-year-old, and make counting, building, sorting and measuring feel like play rather than worksheets; a piece-by-piece dupe comparison landed at roughly the same cost as buying the set. Parents most noticed growing math confidence and kids spotting math in everyday life. Lovevery's own 6-week pilot (28 children, Part 1 only) reported 93% improving math scores and 100% of parents seeing more enthusiasm — a vendor-run study, cited for reference only." },
       { name: "第 2 部分：生活中的数学", englishName: "Part 2: Real World Math", category: "技能套装", categoryEn: "Skill Set", howToUse: "整套的第 2 部分，适合幼儿园至 1 年级。单买 $160；整套 $435。", howToUseEn: "Part 2 of the set, for Kindergarten to Grade 1. $160 on its own; the full set is $435.", developmentGoal: "把数学用到真实生活场景（官网部分名：Real World Math）。", developmentGoalEn: "Math in real-world contexts (official part title: Real World Math).", parentReview: "官网核实：每部分 $160。", parentReviewEn: "Verified on lovevery.com: $160 per part." },

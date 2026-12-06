@@ -6,12 +6,14 @@
  * a nav link and from a direct route (/compare).
  */
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, lazy, Suspense } from "react";
 import { kits, type Kit } from "@/data/kits";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Link } from "wouter";
 import Footer from "@/components/Footer";
 import MiniVsPlayTable from "@/components/MiniVsPlayTable";
+
+const AgeMatcherTool = lazy(() => import("@/components/AgeMatcherTool"));
 import {
   ArrowLeft,
   Plus,
@@ -299,6 +301,11 @@ export default function KitComparison() {
         </p>
         <MiniVsPlayTable />
       </div>
+
+      {/* Age Matcher Tool — moved from Home (2026-12-05): find the right Kit by birth date or age */}
+      <Suspense fallback={<div className="py-8 sm:py-12" />}>
+        <AgeMatcherTool />
+      </Suspense>
 
       {/* Footer — shared site footer */}
       <Footer />

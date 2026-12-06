@@ -40,7 +40,6 @@ const StatsCounter = lazy(() => import("@/components/StatsCounterWrapper"));
 const AgePickerNav = lazy(() => import("@/components/AgePickerNavWrapper"));
 const BackToTop = lazy(() => import("@/components/BackToTopWrapper"));
 const EmailSubscription = lazy(() => import("@/components/EmailSubscription"));
-const AgeMatcherTool = lazy(() => import("@/components/AgeMatcherTool"));
 const ValueProposition = lazy(() => import("@/components/ValueProposition"));
 
 let productDetailPrefetched = false;
@@ -436,11 +435,6 @@ export default function Home() {
 
       {/* Hero Section */}
       <HeroSection onExplore={() => scrollToStage("baby")} />
-
-      {/* Age Matcher Tool — find the right Kit by birth date or age */}
-      <Suspense fallback={<div className="py-8 sm:py-12" />}>
-        <AgeMatcherTool />
-      </Suspense>
 
       {/* Value Proposition — highlight core differentiators */}
       <Suspense fallback={<div className="py-8 sm:py-12" />}>

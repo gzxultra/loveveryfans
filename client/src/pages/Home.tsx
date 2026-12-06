@@ -208,7 +208,7 @@ export default function Home() {
                           <button
                             key={`${result.kitId}-${result.toyEnglishName || "kit"}-${idx}`}
                             onClick={() => {
-                              setLocation(result.isProduct ? `/product/${getProductSlug(result.kitId)}/` : `/kit/${result.kitId}/`);
+                              setLocation(result.isMiniKit ? `/mini-kit/${result.kitId}/` : result.isProduct ? `/product/${getProductSlug(result.kitId)}/` : `/kit/${result.kitId}/`);
                               setSearchQuery("");
                               setSearchOpen(false);
                             }}
@@ -224,7 +224,7 @@ export default function Home() {
                                 </div>
                                 <div>
                                   <p className="text-sm font-medium text-foreground"><HighlightedText text={result.kitName} query={searchQuery} /></p>
-                                  <p className="text-xs text-muted-foreground">Play Kit</p>
+                                  <p className="text-xs text-muted-foreground">{result.isMiniKit ? "Mini Kit" : "Play Kit"}</p>
                                 </div>
                               </div>
                             ) : (
@@ -240,7 +240,7 @@ export default function Home() {
                                     <HighlightedText text={lang === "cn" ? t(result.toyName!, result.toyEnglishName!) : (result.toyEnglishName || "")} query={searchQuery} />
                                   </p>
                                   <p className="text-xs text-muted-foreground truncate">
-                                    {lang === "cn" ? result.toyEnglishName : t(result.toyName!, result.toyEnglishName!)} · {result.kitName}
+                                    {lang === "cn" ? result.toyEnglishName : t(result.toyName!, result.toyEnglishName!)} · {result.kitName}{result.isMiniKit ? " · Mini Kit" : ""}
                                   </p>
                                 </div>
                               </div>
@@ -321,7 +321,7 @@ export default function Home() {
                       <button
                         key={`m-${result.kitId}-${result.toyEnglishName || "kit"}-${idx}`}
                         onClick={() => {
-                          setLocation(result.isProduct ? `/product/${getProductSlug(result.kitId)}/` : `/kit/${result.kitId}/`);
+                          setLocation(result.isMiniKit ? `/mini-kit/${result.kitId}/` : result.isProduct ? `/product/${getProductSlug(result.kitId)}/` : `/kit/${result.kitId}/`);
                           setSearchQuery("");
                           setSearchOpen(false);
                         }}
@@ -337,7 +337,7 @@ export default function Home() {
                             </div>
                             <div>
                               <p className="text-sm font-medium text-foreground"><HighlightedText text={result.kitName} query={searchQuery} /></p>
-                              <p className="text-xs text-muted-foreground">Play Kit</p>
+                              <p className="text-xs text-muted-foreground">{result.isMiniKit ? "Mini Kit" : "Play Kit"}</p>
                             </div>
                           </div>
                         ) : (
@@ -353,7 +353,7 @@ export default function Home() {
                                 {lang === "cn" ? t(result.toyName!, result.toyEnglishName!) : result.toyEnglishName}
                               </p>
                               <p className="text-xs text-muted-foreground truncate">
-                                {lang === "cn" ? result.toyEnglishName : t(result.toyName!, result.toyEnglishName!)} · {result.kitName}
+                                {lang === "cn" ? result.toyEnglishName : t(result.toyName!, result.toyEnglishName!)} · {result.kitName}{result.isMiniKit ? " · Mini Kit" : ""}
                               </p>
                             </div>
                           </div>

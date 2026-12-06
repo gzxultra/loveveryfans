@@ -12,6 +12,7 @@
 
 import { useMemo } from "react";
 import { kits } from "@/data/kits";
+import { miniKits } from "@/data/miniKits";
 import { standaloneProducts, getProductSlug } from "@/data/standaloneProducts";
 
 // ---------------------------------------------------------------------------
@@ -53,6 +54,8 @@ const SYNONYMS: Record<string, string[]> = {
   "doll": ["娃娃"],
   "mirror": ["镜子"],
   "mobile": ["床铃"],
+  "情绪转盘": ["emotion map"],
+  "转盘": ["wheel"],
   "card": ["卡片"],
   "motor": ["运动", "动作"],
 };
@@ -106,6 +109,7 @@ export interface SearchResult {
   toyEnglishName?: string;
   kitColor: string;
   isProduct?: boolean;
+  isMiniKit?: boolean;
   /** The portion of text that matched, for highlighting */
   matchedText?: string;
 }
@@ -151,6 +155,46 @@ export function useFuzzySearch(query: string): SearchResult[] {
             toyName: toy.name,
             toyEnglishName: toy.englishName,
             kitColor: kit.color,
+          });
+        }
+      }
+    }
+
+    // Search Mini Kits
+    for (const kit of miniKits) {
+      if (
+        fuzzyMatch(kit.name, q) ||
+        fuzzyMatch(kit.nameCn, q) ||
+        fuzzyMatch(kit.id, q)
+      ) {
+        results.push({
+          kitId: kit.id,
+          kitName: kit.name,
+          matchType: "kit",
+          kitColor: kit.color,
+          isMiniKit: true,
+        });
+      }
+      // Search Mini Kit items (same field scope as Play Kit toys)
+      for (const item of kit.items) {
+        if (
+          fuzzyMatch(item.name, q) ||
+          fuzzyMatch(item.englishName, q) ||
+          fuzzyMatch(item.category || "", q) ||
+          fuzzyMatch(item.categoryEn || "", q) ||
+          fuzzyMatch(item.howToUse || "", q) ||
+          fuzzyMatch(item.howToUseEn || "", q) ||
+          fuzzyMatch(item.developmentGoal || "", q) ||
+          fuzzyMatch(item.developmentGoalEn || "", q)
+        ) {
+          results.push({
+            kitId: kit.id,
+            kitName: kit.name,
+            matchType: "toy",
+            toyName: item.name,
+            toyEnglishName: item.englishName,
+            kitColor: kit.color,
+            isMiniKit: true,
           });
         }
       }

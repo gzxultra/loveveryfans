@@ -163,8 +163,6 @@ export function applyKitPageSeo(params: KitSeoParams) {
 
         // Fix: truncate name to ≤70 chars to satisfy Google Merchant listings requirement
         const productName = truncateProductName(alt.name);
-        const ratingValue = alt.rating ?? 4.5;
-        const reviewCount = alt.reviewCount ?? 10;
 
         const product: any = {
           "@type": "Product",
@@ -178,30 +176,19 @@ export function applyKitPageSeo(params: KitSeoParams) {
           product["image"] = alt.imageUrl;
         }
 
-        // aggregateRating — always include to satisfy Product snippets requirement
-        product["aggregateRating"] = {
-          "@type": "AggregateRating",
-          "ratingValue": ratingValue.toString(),
-          "bestRating": "5",
-          "worstRating": "1",
-          "reviewCount": reviewCount.toString(),
-        };
-
-        // review — required by Google Product snippets
-        product["review"] = {
-          "@type": "Review",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": ratingValue.toString(),
+        // aggregateRating — only with real rating + review count data.
+        // Never fabricate a rating, and never synthesize a Review from an
+        // aggregate (Google requires reviews to be genuine, visible content).
+        // Product snippets are satisfied by offers and/or aggregateRating.
+        if (alt.rating != null && alt.rating > 0 && alt.reviewCount != null && alt.reviewCount > 0) {
+          product["aggregateRating"] = {
+            "@type": "AggregateRating",
+            "ratingValue": alt.rating.toString(),
             "bestRating": "5",
             "worstRating": "1",
-          },
-          "author": {
-            "@type": "Organization",
-            "name": "Amazon Customers",
-          },
-          "reviewBody": `Rated ${ratingValue} out of 5 based on ${reviewCount} Amazon customer reviews.`,
-        };
+            "reviewCount": alt.reviewCount.toString(),
+          };
+        }
 
         // offers — only add when price is available
         if (priceStr) {
@@ -211,45 +198,7 @@ export function applyKitPageSeo(params: KitSeoParams) {
             "price": priceStr,
             // priceValidUntil — recommended by Google Search Console
             "priceValidUntil": priceValidUntil,
-            "availability": "https://schema.org/InStock",
             "url": alt.amazonUrl,
-            // shippingDetails — recommended by Google Merchant listings
-            "shippingDetails": {
-              "@type": "OfferShippingDetails",
-              "shippingRate": {
-                "@type": "MonetaryAmount",
-                "value": "0",
-                "currency": "USD",
-              },
-              "shippingDestination": {
-                "@type": "DefinedRegion",
-                "addressCountry": "US",
-              },
-              "deliveryTime": {
-                "@type": "ShippingDeliveryTime",
-                "handlingTime": {
-                  "@type": "QuantitativeValue",
-                  "minValue": 0,
-                  "maxValue": 1,
-                  "unitCode": "DAY",
-                },
-                "transitTime": {
-                  "@type": "QuantitativeValue",
-                  "minValue": 2,
-                  "maxValue": 7,
-                  "unitCode": "DAY",
-                },
-              },
-            },
-            // hasMerchantReturnPolicy — recommended by Google Merchant listings
-            "hasMerchantReturnPolicy": {
-              "@type": "MerchantReturnPolicy",
-              "applicableCountry": "US",
-              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-              "merchantReturnDays": 30,
-              "returnMethod": "https://schema.org/ReturnByMail",
-              "returnFees": "https://schema.org/FreeReturn",
-            },
           };
         }
 
@@ -402,8 +351,6 @@ export function applyProductPageSeo(params: KitSeoParams) {
         const priceStr = alt.price ? alt.price.replace(/[^0-9.]/g, "") || "0" : null;
         // Fix: truncate name to ≤70 chars to satisfy Google Merchant listings requirement
         const productName = truncateProductName(alt.name);
-        const ratingValue = alt.rating ?? 4.5;
-        const reviewCount = alt.reviewCount ?? 10;
 
         const product: any = {
           "@type": "Product",
@@ -416,30 +363,19 @@ export function applyProductPageSeo(params: KitSeoParams) {
           product["image"] = alt.imageUrl;
         }
 
-        // aggregateRating — always include to satisfy Product snippets requirement
-        product["aggregateRating"] = {
-          "@type": "AggregateRating",
-          "ratingValue": ratingValue.toString(),
-          "bestRating": "5",
-          "worstRating": "1",
-          "reviewCount": reviewCount.toString(),
-        };
-
-        // review — required by Google Product snippets
-        product["review"] = {
-          "@type": "Review",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": ratingValue.toString(),
+        // aggregateRating — only with real rating + review count data.
+        // Never fabricate a rating, and never synthesize a Review from an
+        // aggregate (Google requires reviews to be genuine, visible content).
+        // Product snippets are satisfied by offers and/or aggregateRating.
+        if (alt.rating != null && alt.rating > 0 && alt.reviewCount != null && alt.reviewCount > 0) {
+          product["aggregateRating"] = {
+            "@type": "AggregateRating",
+            "ratingValue": alt.rating.toString(),
             "bestRating": "5",
             "worstRating": "1",
-          },
-          "author": {
-            "@type": "Organization",
-            "name": "Amazon Customers",
-          },
-          "reviewBody": `Rated ${ratingValue} out of 5 based on ${reviewCount} Amazon customer reviews.`,
-        };
+            "reviewCount": alt.reviewCount.toString(),
+          };
+        }
 
         if (priceStr) {
           product["offers"] = {
@@ -447,43 +383,7 @@ export function applyProductPageSeo(params: KitSeoParams) {
             "priceCurrency": "USD",
             "price": priceStr,
             "priceValidUntil": priceValidUntil,
-            "availability": "https://schema.org/InStock",
             "url": alt.amazonUrl,
-            "shippingDetails": {
-              "@type": "OfferShippingDetails",
-              "shippingRate": {
-                "@type": "MonetaryAmount",
-                "value": "0",
-                "currency": "USD",
-              },
-              "shippingDestination": {
-                "@type": "DefinedRegion",
-                "addressCountry": "US",
-              },
-              "deliveryTime": {
-                "@type": "ShippingDeliveryTime",
-                "handlingTime": {
-                  "@type": "QuantitativeValue",
-                  "minValue": 0,
-                  "maxValue": 1,
-                  "unitCode": "DAY",
-                },
-                "transitTime": {
-                  "@type": "QuantitativeValue",
-                  "minValue": 2,
-                  "maxValue": 7,
-                  "unitCode": "DAY",
-                },
-              },
-            },
-            "hasMerchantReturnPolicy": {
-              "@type": "MerchantReturnPolicy",
-              "applicableCountry": "US",
-              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-              "merchantReturnDays": 30,
-              "returnMethod": "https://schema.org/ReturnByMail",
-              "returnFees": "https://schema.org/FreeReturn",
-            },
           };
         }
 

@@ -101,11 +101,11 @@ export function buildProductSchema(
     }
   }
 
-  if (alt.rating != null && alt.rating > 0) {
+  if (alt.rating != null && alt.rating > 0 && alt.reviewCount != null && alt.reviewCount > 0) {
     schema.aggregateRating = {
       "@type": "AggregateRating",
       ratingValue: alt.rating.toFixed(1),
-      reviewCount: String(alt.reviewCount ?? 1),
+      reviewCount: String(alt.reviewCount),
       bestRating: "5",
       worstRating: "1",
     };

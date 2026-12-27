@@ -458,21 +458,6 @@ export default function ProductDetail() {
               "worstRating": "1",
               "reviewCount": product.reviewCount.toString(),
             },
-            // review — required by Google Product snippets
-            "review": {
-              "@type": "Review",
-              "reviewRating": {
-                "@type": "Rating",
-                "ratingValue": product.rating.toString(),
-                "bestRating": "5",
-                "worstRating": "1",
-              },
-              "author": {
-                "@type": "Organization",
-                "name": "Lovevery Customers",
-              },
-              "reviewBody": `Rated ${product.rating} out of 5 based on ${product.reviewCount} Lovevery customer reviews.`,
-            },
           }
         : {}),
       "offers": {
@@ -482,24 +467,6 @@ export default function ProductDetail() {
         "price": product.price.replace(/[^0-9.]/g, ""),
         "availability": "https://schema.org/InStock",
         "priceValidUntil": priceValidUntil.toISOString().split("T")[0],
-        "shippingDetails": {
-          "@type": "OfferShippingDetails",
-          "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "USD" },
-          "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US" },
-          "deliveryTime": {
-            "@type": "ShippingDeliveryTime",
-            "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY" },
-            "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 7, "unitCode": "DAY" },
-          },
-        },
-        "hasMerchantReturnPolicy": {
-          "@type": "MerchantReturnPolicy",
-          "applicableCountry": "US",
-          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-          "merchantReturnDays": 30,
-          "returnMethod": "https://schema.org/ReturnByMail",
-          "returnFees": "https://schema.org/FreeReturn",
-        },
       },
     };
 

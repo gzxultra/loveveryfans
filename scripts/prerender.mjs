@@ -608,3 +608,34 @@ for (const slug of BLOG_SLUGS) {
 }
 
 console.log(`\n✅ Prerendered ${count} pages successfully!`);
+
+// ── Sitemap ────────────────────────────────────────────────────────────────
+// Generate sitemap.xml from the exact routes prerendered above so it can
+// never drift from reality (stale entries caused Search Console 404 /
+// soft-404 reports). Only canonical, indexable URLs are listed.
+const sitemapEntries = [
+  { path: '/', priority: '1.0', changefreq: 'weekly' },
+  { path: '/about/', priority: '0.6', changefreq: 'monthly' },
+  { path: '/blog/', priority: '0.7', changefreq: 'weekly' },
+  ...BLOG_SLUGS.map((slug) => ({ path: `/blog/${slug}/`, priority: '0.7', changefreq: 'monthly' })),
+  ...KIT_IDS.map((id) => ({ path: `/kit/${id}/`, priority: '0.9', changefreq: 'weekly' })),
+  ...PRODUCT_IDS.map((id) => ({ path: `/product/${id}/`, priority: '0.8', changefreq: 'weekly' })),
+  { path: '/mini-kit/', priority: '0.8', changefreq: 'weekly' },
+  ...MINI_KIT_IDS.map((id) => ({ path: `/mini-kit/${id}/`, priority: '0.8', changefreq: 'weekly' })),
+  { path: '/compare/', priority: '0.7', changefreq: 'monthly' },
+];
+const lastmod = new Date().toISOString().split('T')[0];
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${sitemapEntries.map((e) => `  <url>
+    <loc>${SITE_URL}${e.path}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>${e.changefreq}</changefreq>
+    <priority>${e.priority}</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${e.path}"/>
+  </url>`).join('\n')}
+</urlset>
+`;
+fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml);
+console.log(`✅ sitemap.xml generated with ${sitemapEntries.length} URLs (lastmod ${lastmod})`);

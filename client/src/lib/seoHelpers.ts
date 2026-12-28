@@ -78,7 +78,6 @@ export interface KitSeoParams {
     toyName: string;
     alternatives: Array<{
       name: string;
-      price: string | null;
       rating: number | null;
       reviewCount: number | null;
       amazonUrl: string;
@@ -87,15 +86,6 @@ export interface KitSeoParams {
   }>;
 }
 
-/**
- * Build a priceValidUntil date string (1 year from today) for schema.org Product offers.
- * This satisfies the Google Search Console "priceValidUntil" recommendation.
- */
-function getPriceValidUntil(): string {
-  const d = new Date();
-  d.setFullYear(d.getFullYear() + 1);
-  return d.toISOString().split("T")[0]; // e.g. "2026-02-21"
-}
 
 /**
  * Truncate a product name to at most maxLen characters for schema.org Product name field.
@@ -140,7 +130,7 @@ export function applyKitPageSeo(params: KitSeoParams) {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "name": `${params.kitName} Play Kit - Affordable Alternatives`,
-    "description": `Best affordable Amazon alternatives and dupes for the Lovevery ${params.kitName} Play Kit (${params.ageRangeEn}). Compare prices, ratings, and reviews.`,
+    "description": `Best affordable Amazon alternatives and dupes for the Lovevery ${params.kitName} Play Kit (${params.ageRangeEn}). Compare ratings and reviews.`,
     "url": pageUrl,
     "numberOfItems": params.toyCount,
     "itemListElement": params.toys.map((toy, index) => ({
@@ -152,14 +142,12 @@ export function applyKitPageSeo(params: KitSeoParams) {
   };
   setJsonLd("kit-itemlist", itemListData);
 
-  // 8. JSON-LD for alternatives as Product offers (if available)
+  // 8. JSON-LD for alternatives as Products (if available)
   if (params.alternatives && params.alternatives.length > 0) {
-    const priceValidUntil = getPriceValidUntil();
     const allAlts: any[] = [];
 
     params.alternatives.forEach((toyAlt) => {
       toyAlt.alternatives.forEach((alt) => {
-        const priceStr = alt.price ? alt.price.replace(/[^0-9.]/g, "") || "0" : null;
 
         // Fix: truncate name to ≤70 chars to satisfy Google Merchant listings requirement
         const productName = truncateProductName(alt.name);
@@ -179,7 +167,7 @@ export function applyKitPageSeo(params: KitSeoParams) {
         // aggregateRating — only with real rating + review count data.
         // Never fabricate a rating, and never synthesize a Review from an
         // aggregate (Google requires reviews to be genuine, visible content).
-        // Product snippets are satisfied by offers and/or aggregateRating.
+        // Product snippets are satisfied by aggregateRating (prices are not shown).
         if (alt.rating != null && alt.rating > 0 && alt.reviewCount != null && alt.reviewCount > 0) {
           product["aggregateRating"] = {
             "@type": "AggregateRating",
@@ -190,17 +178,6 @@ export function applyKitPageSeo(params: KitSeoParams) {
           };
         }
 
-        // offers — only add when price is available
-        if (priceStr) {
-          product["offers"] = {
-            "@type": "Offer",
-            "priceCurrency": "USD",
-            "price": priceStr,
-            // priceValidUntil — recommended by Google Search Console
-            "priceValidUntil": priceValidUntil,
-            "url": alt.amazonUrl,
-          };
-        }
 
         allAlts.push(product);
       });
@@ -266,7 +243,7 @@ export function cleanupKitPageSeo() {
  */
 export function applyHomePageSeo() {
   document.title = "Lovevery Fans — Complete Play Kit Guide & Affordable Alternatives"; // Matches index.html <title>
-  setMetaTag("name", "description", "Lovevery Fans — Complete bilingual guide to all 22 Lovevery Play Kits (0-60 months). Real parent reviews, toy cleaning guides, and curated affordable Amazon alternatives with prices and ratings.");
+  setMetaTag("name", "description", "Lovevery Fans — Complete bilingual guide to all 22 Lovevery Play Kits (0-60 months). Real parent reviews, toy cleaning guides, and curated affordable Amazon alternatives with ratings.");
   setMetaTag("property", "og:title", "Lovevery Fans — Complete Play Kit Guide & Affordable Alternatives");
   setMetaTag("name", "twitter:title", "Lovevery Fans — Complete Play Kit Guide & Affordable Alternatives");
   setMetaTag("property", "og:url", `${SITE_URL}/`);
@@ -329,7 +306,7 @@ export function applyProductPageSeo(params: KitSeoParams) {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "name": `${params.kitName} - Affordable Alternatives`,
-    "description": `Best affordable Amazon alternatives and dupes for the Lovevery ${params.kitName} (${params.ageRangeEn}). Compare prices, ratings, and reviews.`,
+    "description": `Best affordable Amazon alternatives and dupes for the Lovevery ${params.kitName} (${params.ageRangeEn}). Compare ratings and reviews.`,
     "url": pageUrl,
     "numberOfItems": params.toyCount,
     "itemListElement": params.toys.map((toy, index) => ({
@@ -341,14 +318,12 @@ export function applyProductPageSeo(params: KitSeoParams) {
   };
   setJsonLd("product-itemlist", itemListData);
 
-  // 8. JSON-LD for alternatives as Product offers
+  // 8. JSON-LD for alternatives as Products
   if (params.alternatives && params.alternatives.length > 0) {
-    const priceValidUntil = getPriceValidUntil();
     const allAlts: any[] = [];
 
     params.alternatives.forEach((toyAlt) => {
       toyAlt.alternatives.forEach((alt) => {
-        const priceStr = alt.price ? alt.price.replace(/[^0-9.]/g, "") || "0" : null;
         // Fix: truncate name to ≤70 chars to satisfy Google Merchant listings requirement
         const productName = truncateProductName(alt.name);
 
@@ -366,7 +341,7 @@ export function applyProductPageSeo(params: KitSeoParams) {
         // aggregateRating — only with real rating + review count data.
         // Never fabricate a rating, and never synthesize a Review from an
         // aggregate (Google requires reviews to be genuine, visible content).
-        // Product snippets are satisfied by offers and/or aggregateRating.
+        // Product snippets are satisfied by aggregateRating (prices are not shown).
         if (alt.rating != null && alt.rating > 0 && alt.reviewCount != null && alt.reviewCount > 0) {
           product["aggregateRating"] = {
             "@type": "AggregateRating",
@@ -374,16 +349,6 @@ export function applyProductPageSeo(params: KitSeoParams) {
             "bestRating": "5",
             "worstRating": "1",
             "reviewCount": alt.reviewCount.toString(),
-          };
-        }
-
-        if (priceStr) {
-          product["offers"] = {
-            "@type": "Offer",
-            "priceCurrency": "USD",
-            "price": priceStr,
-            "priceValidUntil": priceValidUntil,
-            "url": alt.amazonUrl,
           };
         }
 

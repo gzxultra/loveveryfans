@@ -53,9 +53,7 @@ import ProductBadge from "@/components/ProductBadge";
 import BackToTop from "@/components/BackToTop";
 import KitComparisonBanner from "@/components/KitComparisonBanner";
 import { AdjacentKitsSection } from "@/components/AdjacentKitsSection";
-import { SavingsCalculator } from "@/components/SavingsCalculator";
 import { useSwipeNavigation } from "@/hooks/useSwipeNavigation";
-import KitSubscribePrompt from "@/components/KitSubscribePrompt";
 import SameAgeMiniSection from "@/components/SameAgeMiniSection";
 import { REFERRAL_CODE, appendLoveveryReferral, getKitPurchaseUrl, getReferralProgramUrl } from "@/lib/referral";
 
@@ -485,7 +483,6 @@ export default function KitDetail() {
           toyName: ta.toyName,
           alternatives: ta.alternatives.map((a) => ({
             name: a.name,
-            price: a.price,
             rating: a.rating,
             reviewCount: a.reviewCount,
             amazonUrl: a.amazonUrl,
@@ -798,7 +795,6 @@ export default function KitDetail() {
               </div>
 
               {/* Inline Subscribe Prompt */}
-              <KitSubscribePrompt kitId={kit.id} kitColor={kit.color} />
             </div>
 
             {heroImage && (
@@ -904,23 +900,6 @@ export default function KitDetail() {
       {/* Recommended Reading */}
       <RecommendedReading kitId={kit.id} kitColor={kit.color} />
 
-      {/* Savings Calculator */}
-      {kitAlternatives.length > 0 && (() => {
-        const allKitAlts = kitAlternatives.flatMap((ta) => ta.alternatives);
-        return allKitAlts.length > 0 ? (
-          <section className="pb-6 sm:pb-8">
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-              <SavingsCalculator
-                alternatives={allKitAlts}
-                kitName={kit.name}
-                kitId={kit.id}
-                kitPrice={kit.price ?? 80}
-                kitPurchaseType={kit.purchaseType ?? "single"}
-              />
-            </div>
-          </section>
-        ) : null;
-      })()}
       {/* Referral Module */}
       <section className="pb-10 sm:pb-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">

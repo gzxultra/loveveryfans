@@ -75,44 +75,9 @@ describe("buildProductSchema", () => {
     expect(schema.image).toBeUndefined();
   });
 
-  it("includes offers with correct price", () => {
+  it("never includes offers (prices are not shown on the site)", () => {
     const schema = buildProductSchema(mockAlt, "High Contrast Cards");
-    expect(schema.offers).toBeDefined();
-    expect(schema.offers!.price).toBe("12.99");
-    expect(schema.offers!.priceCurrency).toBe("USD");
-  });
-
-  it("sets availability to InStock by default when price exists", () => {
-    const schema = buildProductSchema(mockAlt, "High Contrast Cards", "in_stock");
-    expect(schema.offers!.availability).toBe("https://schema.org/InStock");
-  });
-
-  it("sets availability to OutOfStock correctly", () => {
-    const schema = buildProductSchema(mockAlt, "High Contrast Cards", "out_of_stock");
-    expect(schema.offers!.availability).toBe("https://schema.org/OutOfStock");
-  });
-
-  it("sets availability to Discontinued correctly", () => {
-    const schema = buildProductSchema(mockAlt, "High Contrast Cards", "discontinued");
-    expect(schema.offers!.availability).toBe("https://schema.org/Discontinued");
-  });
-
-  it("sets availability to OutOfStock for unavailable status", () => {
-    const schema = buildProductSchema(mockAlt, "High Contrast Cards", "unavailable");
-    expect(schema.offers!.availability).toBe("https://schema.org/OutOfStock");
-  });
-
-  it("omits availability when status is unknown (default)", () => {
-    const schema = buildProductSchema(mockAlt, "High Contrast Cards");
-    expect(schema.offers).toBeDefined();
-    expect("availability" in schema.offers!).toBe(false);
-    expect(schema.offers!.availability).toBeUndefined();
-  });
-
-  it("omits availability when status is explicitly unknown", () => {
-    const schema = buildProductSchema(mockAlt, "High Contrast Cards", "unknown");
-    expect(schema.offers).toBeDefined();
-    expect("availability" in schema.offers!).toBe(false);
+    expect("offers" in schema).toBe(false);
   });
 
   it("includes aggregateRating when rating is provided", () => {
@@ -127,36 +92,6 @@ describe("buildProductSchema", () => {
   it("omits aggregateRating when rating is null", () => {
     const schema = buildProductSchema(mockAltNoPrice, "Rattle");
     expect(schema.aggregateRating).toBeUndefined();
-  });
-
-  it("omits offers when price is null", () => {
-    const schema = buildProductSchema(mockAltNoPrice, "Rattle");
-    expect(schema.offers).toBeUndefined();
-  });
-
-  it("handles price with dollar sign", () => {
-    const alt = { ...mockAlt, price: "$24.99" };
-    const schema = buildProductSchema(alt, "Toy");
-    expect(schema.offers!.price).toBe("24.99");
-  });
-
-  it("handles price as number string", () => {
-    const alt = { ...mockAlt, price: "19.99" };
-    const schema = buildProductSchema(alt, "Toy");
-    expect(schema.offers!.price).toBe("19.99");
-  });
-});
-
-// ============================================================================
-// schemaToScriptTag tests
-// ============================================================================
-
-describe("schemaToScriptTag", () => {
-  it("wraps schema in script tag with correct type", () => {
-    const schema = buildProductSchema(mockAlt, "Cards");
-    const tag = schemaToScriptTag(schema);
-    expect(tag).toContain('<script type="application/ld+json">');
-    expect(tag).toContain("</script>");
   });
 
   it("contains serialized JSON", () => {
@@ -186,7 +121,7 @@ describe("injectProductSchemas", () => {
     expect(scripts.length).toBe(1);
   });
 
-  it("skips alternatives with no price and no rating", () => {
+  it("skips alternatives with no rating", () => {
     injectProductSchemas([mockAltNoPrice], "Rattle", containerId);
     const scripts = document.querySelectorAll(
       `script[data-product-schema="${containerId}"]`
@@ -212,13 +147,13 @@ describe("injectProductSchemas", () => {
     expect(scripts.length).toBe(2);
   });
 
-  it("omits availability in injected schema when alt.availability is not set", () => {
+  it("omits offers in injected schema", () => {
     injectProductSchemas([mockAlt], "High Contrast Cards", containerId);
     const script = document.querySelector(
       `script[data-product-schema="${containerId}"]`
     );
     const json = JSON.parse(script!.textContent!);
-    expect("availability" in json.offers).toBe(false);
+    expect("offers" in json).toBe(false);
   });
 });
 

@@ -39,7 +39,6 @@ const FAQSection = lazy(() => import("@/components/FAQSectionWrapper"));
 const StatsCounter = lazy(() => import("@/components/StatsCounterWrapper"));
 const AgePickerNav = lazy(() => import("@/components/AgePickerNavWrapper"));
 const BackToTop = lazy(() => import("@/components/BackToTopWrapper"));
-const EmailSubscription = lazy(() => import("@/components/EmailSubscription"));
 const ValueProposition = lazy(() => import("@/components/ValueProposition"));
 
 let productDetailPrefetched = false;
@@ -638,7 +637,6 @@ export default function Home() {
 
       {/* Email Subscription — above footer */}
       <Suspense fallback={<div className="py-12 sm:py-16" />}>
-        <EmailSubscription />
       </Suspense>
 
       {/* Back to Top button */}

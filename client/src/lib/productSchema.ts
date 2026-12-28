@@ -3,30 +3,12 @@
  *
  * Generates schema.org Product structured data for Amazon alternatives.
  * This helps search engines understand product details and display
- * rich snippets (price, rating, availability) in search results.
+ * rich snippets (rating) in search results.
  *
  * Spec: https://schema.org/Product
  */
 
 import type { Alternative } from "@/data/alternatives";
-
-export type AvailabilityStatus =
-  | "in_stock"
-  | "out_of_stock"
-  | "unavailable"
-  | "discontinued"
-  | "unknown";
-
-// Maps known availability states to schema.org URLs.
-// "unknown" is intentionally NOT mapped: buildProductSchema omits the
-// availability property entirely when the state is unknown or unmapped,
-// instead of fabricating a value (e.g. PreOrder) that we cannot verify.
-const AVAILABILITY_MAP: Record<Exclude<AvailabilityStatus, "unknown">, string> = {
-  in_stock: "https://schema.org/InStock",
-  out_of_stock: "https://schema.org/OutOfStock",
-  unavailable: "https://schema.org/OutOfStock",
-  discontinued: "https://schema.org/Discontinued",
-};
 
 export interface ProductSchemaData {
   "@context": string;
@@ -35,17 +17,6 @@ export interface ProductSchemaData {
   description: string;
   url: string;
   image?: string;
-  offers?: {
-    "@type": string;
-    price: string;
-    priceCurrency: string;
-    availability?: string;
-    url: string;
-    seller: {
-      "@type": string;
-      name: string;
-    };
-  };
   aggregateRating?: {
     "@type": string;
     ratingValue: string;
@@ -60,8 +31,7 @@ export interface ProductSchemaData {
  */
 export function buildProductSchema(
   alt: Alternative,
-  toyName: string,
-  availability: AvailabilityStatus = "unknown"
+  toyName: string
 ): ProductSchemaData {
   const schema: ProductSchemaData = {
     "@context": "https://schema.org",
@@ -73,32 +43,6 @@ export function buildProductSchema(
 
   if (alt.imageUrl) {
     schema.image = alt.imageUrl;
-  }
-
-  if (alt.price) {
-    const priceStr = String(alt.price).replace(/[^0-9.]/g, "");
-    const priceNum = parseFloat(priceStr);
-    if (!isNaN(priceNum) && priceNum > 0) {
-      // Omit availability when the status is unknown or unmapped —
-      // never fabricate a schema.org value we cannot verify.
-      const availabilityUrl =
-        availability === "unknown"
-          ? undefined
-          : AVAILABILITY_MAP[availability as Exclude<AvailabilityStatus, "unknown">];
-      schema.offers = {
-        "@type": "Offer",
-        price: priceNum.toFixed(2),
-        priceCurrency: "USD",
-        url: alt.amazonUrl,
-        seller: {
-          "@type": "Organization",
-          name: "Amazon",
-        },
-      };
-      if (availabilityUrl) {
-        schema.offers.availability = availabilityUrl;
-      }
-    }
   }
 
   if (alt.rating != null && alt.rating > 0 && alt.reviewCount != null && alt.reviewCount > 0) {
@@ -138,16 +82,9 @@ export function injectProductSchemas(
 
   // Inject new schemas
   for (const alt of alternatives) {
-    if (!alt.price && !alt.rating) continue; // Skip if no useful data
+    if (!alt.rating) continue; // Skip if no useful data
 
-    const normalizedAvailability: AvailabilityStatus =
-      alt.availability === "in_stock" ||
-      alt.availability === "out_of_stock" ||
-      alt.availability === "unavailable" ||
-      alt.availability === "discontinued"
-        ? alt.availability
-        : "unknown";
-    const schema = buildProductSchema(alt, toyName, normalizedAvailability);
+    const schema = buildProductSchema(alt, toyName);
     const script = document.createElement("script");
     script.type = "application/ld+json";
     script.setAttribute("data-product-schema", containerId);

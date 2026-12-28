@@ -57,11 +57,6 @@ function renderStars(rating: number | null) {
   return stars;
 }
 
-function formatPrice(price: string | null | number, lang: string, convert: (s: string) => string): string {
-  if (price === null || price === undefined || price === "") return lang === "cn" ? convert("查看价格") : "Check Price";
-  return String(price).replace(/\.$/, "");
-}
-
 /**
  * Build a descriptive, SEO-friendly alt text for a product image.
  * Format: "{productName} — affordable alternative to Lovevery {toyName} for {kitName}"
@@ -175,7 +170,7 @@ export function AlternativesSection({
 
               {/* Product Info */}
               <div className="flex-1 min-w-0">
-                {/* Top row: Name + Price */}
+                {/* Top row: Name */}
                 <div className="flex items-start justify-between gap-2 mb-1.5 sm:mb-2">
                   <h4
                     className="font-display text-xs sm:text-sm font-semibold text-foreground line-clamp-2 flex-1"
@@ -183,21 +178,6 @@ export function AlternativesSection({
                   >
                     {alt.name}
                   </h4>
-                  <span
-                    className="text-sm sm:text-base font-bold text-[#D4A574] dark:text-[#E3B87F] whitespace-nowrap"
-                    itemProp="offers"
-                    itemScope
-                    itemType="https://schema.org/Offer"
-                  >
-                    <meta itemProp="priceCurrency" content="USD" />
-                    {alt.price && (
-                      <meta
-                        itemProp="price"
-                        content={String(alt.price).replace(/[^0-9.]/g, "")}
-                      />
-                    )}
-                    {formatPrice(alt.price, lang, convert)}
-                  </span>
                 </div>
 
                 {/* Rating row */}
@@ -263,14 +243,13 @@ export function AlternativesSection({
                     target="_blank"
                     rel="noopener noreferrer sponsored"
                     aria-label={t(
-                      `在 Amazon 上购买 ${alt.name}${alt.price ? `，价格 ${formatPrice(alt.price, "cn", convert)}` : ""}`,
-                      `Buy ${alt.name} on Amazon${alt.price ? ` for ${formatPrice(alt.price, "en", (s) => s)}` : ""}`
+                      `在 Amazon 上购买 ${alt.name}`,
+                      `Buy ${alt.name} on Amazon`
                     )}
                     onClick={() => {
                       trackEvent("click_amazon_link", {
                         product_name: alt.name,
                         asin: alt.asin,
-                        price: alt.price || "N/A",
                         kit_name: kitName || "Unknown",
                         toy_name: toyName,
                         page_url: typeof window !== "undefined" ? window.location.href : "",
@@ -288,24 +267,15 @@ export function AlternativesSection({
         ))}
       </div>
 
-      {/* Price Disclaimer */}
+      {/* Data freshness note */}
       <div className="px-3 sm:px-4 py-2.5 sm:py-3 bg-muted/50 border-t border-border space-y-1">
-        <p className="text-[10px] sm:text-xs text-muted-foreground flex items-center gap-1.5">
-          <span aria-hidden="true">💡</span>
-          {t("价格仅供参考，以 Amazon 实际价格为准", "Prices are approximate. Check Amazon for current pricing.")}
-        </p>
         {freshness && (
           <p className="text-[10px] sm:text-xs text-muted-foreground flex items-center gap-1.5">
             <span aria-hidden="true">{freshness.stale ? "⚠️" : "🕒"}</span>
-            {freshness.stale
-              ? t(
-                  `平替数据更新于 ${freshness.latestDate}，部分价格超过 14 天未更新，仅供参考`,
-                  `Alternative data updated ${freshness.latestDate}; some prices are over 14 days old`
-                )
-              : t(
-                  `平替数据更新于 ${freshness.latestDate}`,
-                  `Alternative data updated ${freshness.latestDate}`
-                )}
+            {t(
+              `平替数据更新于 ${freshness.latestDate}`,
+              `Alternative data updated ${freshness.latestDate}`
+            )}
           </p>
         )}
       </div>

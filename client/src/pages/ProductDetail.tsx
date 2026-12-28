@@ -49,7 +49,6 @@ import {
 } from "lucide-react";
 import { useState, useEffect, useCallback, memo, useMemo } from "react";
 import { Link, useParams } from "wouter";
-import KitSubscribePrompt from "@/components/KitSubscribePrompt";
 import { REFERRAL_CODE, appendLoveveryReferral, getProductPurchaseUrl } from "@/lib/referral";
 
 /* ─── ToyCard — matches KitDetail ToyCard exactly ─── */
@@ -691,7 +690,6 @@ export default function ProductDetail() {
               </div>
 
               {/* Inline Subscribe Prompt */}
-              <KitSubscribePrompt kitId={product.id} kitColor={product.color} />
             </div>
 
             {/* Desktop hero image */}
